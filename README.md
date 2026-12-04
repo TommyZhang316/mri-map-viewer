@@ -5,14 +5,6 @@
 1. 一個只顯示地圖的 MRI 網頁。
 2. 一個可供其他程式呼叫的 GeoJSON API：`/api/mri`。
 
-## 網頁與每月統計
-
-在 iPad 或其他裝置的瀏覽器開啟 [香港蚊患風險地圖](https://tommyzhang316.github.io/mri-map-viewer/)。網頁顯示食物環境衞生署的分區誘蚊產卵器指數，圖表按月點算指數達第 3 或第 4 級（≥20%）的已公布監察地區。點選月份會切換地圖。食環署由[空間數據共享平台](https://data.gov.hk/tc-data/dataset/hk-fehd-fehddengue-fehd-dengue-surveillance)提供資料，每月已公布的地區數可能不同。
-
-嶺南大學的[實時風險指數與三天預測](https://geoaimq.ln.edu.hk/tc/mosquito-risk-map)由嶺南大學網站提供。GitHub Pages 以 `docs/` 發布靜態網頁。下方的 Node.js 啟動方式提供原有 MRI 檢視器及 API。
-
-如有 COPA 屋邨的每月捕蚊總數，可在網頁選擇 UTF-8 CSV 檔案。欄位為 `month,estate,count`，月份使用 `YYYY-MM`，每個屋邨每月一列，數量為零或正整數。網頁在裝置上讀取檔案，關閉或重新整理後清除資料。
-
 ## 啟動
 
 電腦需要 Node.js 18 或更新版本。在這個資料夾開啟終端機後執行：
