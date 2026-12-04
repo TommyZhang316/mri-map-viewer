@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="全螢幕顯示香港目前及預測蚊患風險指數的獨立 GIS 地圖。"
+    />
+    <title>香港蚊患風險地圖</title>
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="map-shell" aria-label="香港蚊患風險地圖">
+      <div id="map" aria-label="MRI GIS 地圖"></div>
+
+      <section class="map-title map-panel" aria-labelledby="viewer-title">
+        <p id="viewer-title">香港蚊患風險地圖</p>
+        <p id="last-updated" class="map-meta">正在讀取最新資料</p>
+      </section>
+
+      <section class="period-control map-panel" aria-label="選擇指數時段">
+        <div class="period-buttons" role="group" aria-label="MRI 時段">
+          <button type="button" class="period-button is-active" data-field="MRI">
+            目前
+          </button>
+          <button type="button" class="period-button" data-field="MRIP1">
+            預測 1 天後
+          </button>
+          <button type="button" class="period-button" data-field="MRIP2">
+            預測 2 天後
+          </button>
+          <button type="button" class="period-button" data-field="MRIP3">
+            預測 3 天後
+          </button>
+        </div>
+        <a class="data-link" href="/api/mri" download="mri.geojson">下載 GeoJSON</a>
+      </section>
+
+      <section class="legend map-panel" aria-labelledby="legend-title">
+        <p id="legend-title" class="legend-title">MRI 風險等級</p>
+        <div id="legend-items" class="legend-items"></div>
+      </section>
+
+      <aside id="load-state" class="load-state" aria-live="polite">
+        <div class="load-message">
+          <p id="load-title">正在載入 MRI GIS 資料</p>
+          <p id="load-detail">首次讀取約 3 MB，請稍候</p>
+          <button id="retry-button" type="button" hidden>重新載入</button>
+        </div>
+      </aside>
+
+      <p class="map-attribution map-panel">
+        MRI：<a href="https://geoaimq.ln.edu.hk/tc/mosquito-risk-map" target="_blank" rel="noreferrer">嶺南大學 GeoAI</a>
+        <span aria-hidden="true">|</span>
+        底圖：<a href="https://www.landsd.gov.hk/" target="_blank" rel="noreferrer">香港地政總署</a>
+      </p>
+    </main>
+
+    <script src="/vendor/leaflet.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
